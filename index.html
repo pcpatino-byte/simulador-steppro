@@ -9,15 +9,10 @@
 </head>
 <body class="bg-slate-900 text-slate-100 font-sans min-h-screen p-4 md:p-8">
 
-    <!-- URL DE GOOGLE APPS SCRIPT CONFIGURADA -->
-    <script>
-        const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxauzFPDVJlgun_W3mgTylkcthWwV42lNdOXUgvh0KHSUt5P1HZOpawd-S1K3xp_CQ8jA/exec"; 
-    </script>
-
     <div class="max-w-4xl mx-auto bg-slate-800 rounded-xl shadow-2xl p-6 md:p-8 border border-slate-700">
         <header class="text-center mb-8">
             <h1 class="text-3xl font-black text-teal-400">StepPro Running — Simulador Estratégico</h1>
-            <p class="text-slate-400 mt-2">Toma de decisiones de pauta, SEO, analítica y gestión forense para e-commerce.</p>
+            <p class="text-slate-400 mt-2">Toma de decisiones gerenciales, asignación de pauta y gestión analítica para e-commerce.</p>
         </header>
 
         <!-- PASO 0: REGISTRO DE INTEGRANTES -->
@@ -43,79 +38,117 @@
             <div class="bg-teal-950/40 p-5 rounded-lg border border-teal-800/50">
                 <h3 class="font-bold text-teal-300 mb-2">Condiciones del Negocio:</h3>
                 <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
-                    <li>Presupuesto inicial fijo: <strong>$5.000.000 COP</strong></li>
+                    <li>Presupuesto base asignado: <strong>$5.000.000 COP</strong></li>
                     <li>Precio de venta por par de tenis: <strong>$250.000 COP</strong></li>
                     <li>Meta comercial exigida: <strong>30 pares vendidos</strong></li>
+                    <li>⚠️ <strong>Advertencia gerencial:</strong> En marketing digital el ahorro no es ganancia. Subinvertir el presupuesto reduce el alcance y frena las ventas por falta de exposición.</li>
                 </ul>
             </div>
 
             <button onclick="iniciarSimulador()" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-bold py-3 rounded-lg transition">Comenzar Reto</button>
         </div>
 
-        <!-- PASO 1: INFRAESTRUCTURA Y TRAZABILIDAD -->
+        <!-- PASO 1: ANÁLISIS DE CONTEXTO Y BRIEFING (NUEVO) -->
         <div id="step-1" class="hidden space-y-6">
-            <h2 class="text-xl font-bold text-teal-300">Fase 1: Infraestructura y Trazabilidad de Datos</h2>
+            <h2 class="text-xl font-bold text-teal-300">Fase 1: Análisis de Inteligencia de Mercado</h2>
+            <p class="text-sm text-slate-300">Antes de asignar un solo peso, el comité directivo evaluó el comportamiento del consumidor de calzado deportivo en el trimestre:</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-slate-700/50 p-4 rounded-lg border border-slate-600">
+                    <h4 class="font-bold text-teal-400 mb-2">🔍 Comportamiento de Búsqueda</h4>
+                    <p class="text-xs text-slate-300">El 60% de los compradores activos buscan marcas de tenis directamente en Google cuando tienen la tarjeta lista para comprar (Intención alta).</p>
+                </div>
+                <div class="bg-slate-700/50 p-4 rounded-lg border border-slate-600">
+                    <h4 class="font-bold text-teal-400 mb-2">📱 Demanda Latente (Social)</h4>
+                    <p class="text-xs text-slate-300">Los usuarios en redes sociales descubren tendencias de moda deportiva por impulso visual, pero requieren mayor frecuencia de impactos para decidirse.</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-700/60 p-4 rounded-lg border border-slate-600">
+                <label class="block text-sm font-semibold text-teal-300 mb-2">Pregunta de Diagnóstico Táctico: ¿Cuál considera que debe ser el enfoque principal de su estrategia para asegurar el cumplimiento rápido de la meta?</label>
+                <select id="select-diagnostico" class="w-full bg-slate-900 border border-slate-600 rounded px-3 py-2 text-white text-sm">
+                    <option value="search">Focalizar en capturar demanda existente con alta intención de compra en buscadores.</option>
+                    <option value="social">Apostar masivamente a la recordación de marca y descubrimiento visual en redes sociales.</option>
+                    <option value="equilibrado">Mantener una mezcla diversificada entre intención de compra y descubrimiento de marca.</option>
+                </select>
+            </div>
+
+            <button onclick="irFaseInfra()" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-bold py-3 rounded-lg transition">Siguiente: Infraestructura y Trazabilidad</button>
+        </div>
+
+        <!-- PASO 2: INFRAESTRUCTURA Y TRAZABILIDAD -->
+        <div id="step-2" class="hidden space-y-6">
+            <h2 class="text-xl font-bold text-teal-300">Fase 2: Infraestructura y Medición de Datos</h2>
             <p class="text-sm text-slate-300">¿Cómo deseas configurar el sitio antes de activar la pauta?</p>
             
             <div class="space-y-3">
                 <label class="block bg-slate-700/60 p-4 rounded-lg border border-slate-600 cursor-pointer hover:border-teal-400">
                     <input type="radio" name="infra" value="0" class="mr-2" checked>
-                    <strong>Opción A: Lanzar sin configuración técnica ($0)</strong> — Todo el tráfico caerá como "Directo" y no mediremos conversiones con exactitud.
+                    <strong>Opción A: Lanzar sin configuración técnica ($0)</strong> — Tráfico ciego, sin analítica avanzada ni medición de conversiones.
                 </label>
                 <label class="block bg-slate-700/60 p-4 rounded-lg border border-slate-600 cursor-pointer hover:border-teal-400">
                     <input type="radio" name="infra" value="400000" class="mr-2">
-                    <strong>Opción B: Instalar GTM + GA4 + Píxeles + UTMs ($400.000 COP)</strong> — Trazabilidad limpia y eventos clave configurados.
+                    <strong>Opción B: Instalar GTM + GA4 + Píxeles + UTMs ($400.000 COP)</strong> — Trazabilidad limpia y optimización de campañas basada en datos.
                 </label>
                 <label class="block bg-slate-700/60 p-4 rounded-lg border border-slate-600 cursor-pointer hover:border-teal-400">
                     <input type="radio" name="infra" value="700000" class="mr-2">
-                    <strong>Opción C: Kit Completo con Mapas de Calor Clarity ($700.000 COP)</strong> — Máxima visibilidad, eventos y análisis de fricción UX.
+                    <strong>Opción C: Kit Completo con Mapas de Calor Clarity ($700.000 COP)</strong> — Máxima visibilidad, eventos y análisis profundo de fricción de usuario.
                 </label>
             </div>
 
-            <button onclick="irFase2()" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-bold py-3 rounded-lg transition">Siguiente: Asignar Presupuesto</button>
+            <button onclick="irFasePresupuesto()" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-bold py-3 rounded-lg transition">Siguiente: Distribución de Presupuesto</button>
         </div>
 
-        <!-- PASO 2: REPARTO DE PRESUPUESTO -->
-        <div id="step-2" class="hidden space-y-6">
-            <h2 class="text-xl font-bold text-teal-300">Fase 2: Distribución de Presupuesto Publicitario</h2>
-            <p class="text-sm text-slate-300">Presupuesto disponible para pauta: <strong id="lbl-presupuesto" class="text-teal-400">$5.000.000</strong></p>
+        <!-- PASO 3: REPARTO DE PRESUPUESTO (AMPLIADO Y CON PENALIZACIÓN POR SUBINVERSIÓN) -->
+        <div id="step-3" class="hidden space-y-6">
+            <h2 class="text-xl font-bold text-teal-300">Fase 3: Distribución Estratégica del Presupuesto</h2>
+            <p class="text-sm text-slate-300">Define cuánto asignarás a cada canal. Presupuesto disponible: <strong class="text-teal-400">$5.000.000 COP</strong></p>
+            <p class="text-xs text-yellow-400">⚠️ <em>Recuerda: Si decides gastar menos de los $5.000.000, el saldo no gastado se considerará subinversión y afectará negativamente tu exposición y ventas finales.</em></p>
 
             <div class="space-y-4 bg-slate-700/40 p-6 rounded-lg border border-slate-600">
                 <div>
-                    <label class="block text-sm font-semibold mb-1">Google Search Ads (Intención de Compra Alta): <span id="val-search" class="text-teal-400">$2.500.000</span></label>
-                    <input type="range" id="range-search" min="0" max="5000000" step="100000" value="2500000" oninput="actualizarPresupuesto()" class="w-full accent-teal-400">
+                    <label class="block text-sm font-semibold mb-1">Google Search Ads (Intención Alta): <span id="val-search" class="text-teal-400">$2.000.000</span></label>
+                    <input type="range" id="range-search" min="0" max="5000000" step="100000" value="2000000" oninput="actualizarPresupuesto()" class="w-full accent-teal-400">
                 </div>
                 <div>
                     <label class="block text-sm font-semibold mb-1">Meta Ads / Social (Demanda Latente): <span id="val-meta" class="text-teal-400">$1.500.000</span></label>
                     <input type="range" id="range-meta" min="0" max="5000000" step="100000" value="1500000" oninput="actualizarPresupuesto()" class="w-full accent-teal-400">
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold mb-1">SEO Táctico & Contenidos GEO (Tráfico Orgánico): <span id="val-seo" class="text-teal-400">$1.000.000</span></label>
-                    <input type="range" id="range-seo" min="0" max="5000000" step="100000" value="1000000" oninput="actualizarPresupuesto()" class="w-full accent-teal-400">
+                    <label class="block text-sm font-semibold mb-1">TikTok Ads & Video Marketing (Impacto Visual): <span id="val-tiktok" class="text-teal-400">$1.000.000</span></label>
+                    <input type="range" id="range-tiktok" min="0" max="5000000" step="100000" value="1000000" oninput="actualizarPresupuesto()" class="w-full accent-teal-400">
                 </div>
-                <p id="msg-presupuesto" class="text-sm font-bold text-yellow-400"></p>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">SEO Táctico & Contenidos GEO (Orgánico): <span id="val-seo" class="text-teal-400">$500.000</span></label>
+                    <input type="range" id="range-seo" min="0" max="5000000" step="100000" value="500000" oninput="actualizarPresupuesto()" class="w-full accent-teal-400">
+                </div>
+                
+                <div class="pt-3 border-t border-slate-600 flex justify-between items-center">
+                    <span class="text-sm font-bold">Total Asignado: <span id="lbl-total-asignado" class="text-teal-400">$5.000.000</span></span>
+                    <span id="msg-presupuesto" class="text-sm font-bold"></span>
+                </div>
             </div>
 
-            <button onclick="irFase3()" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-bold py-3 rounded-lg transition">Siguiente: Resolución de Crisis</button>
+            <button onclick="irFaseCrisis()" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-bold py-3 rounded-lg transition">Siguiente: Resolución de Crisis</button>
         </div>
 
-        <!-- PASO 3: CRISIS DEL DÍA 15 -->
-        <div id="step-3" class="hidden space-y-6">
-            <h2 class="text-xl font-bold text-teal-300">Fase 3: Auditoría Forense y Crisis (Día 15)</h2>
-            <p class="text-sm text-slate-300">A mitad de mes notas que los usuarios añaden tenis al carrito pero abandonan antes de pagar. ¿Qué decisión tomas?</p>
+        <!-- PASO 4: CRISIS DEL DÍA 15 -->
+        <div id="step-4" class="hidden space-y-6">
+            <h2 class="text-xl font-bold text-teal-300">Fase 4: Auditoría Forense y Crisis (Día 15)</h2>
+            <p class="text-sm text-slate-300">A mitad de mes notas que los usuarios añaden tenis al carrito pero abandonan antes de pagar debido a fricción en la pasarela de pagos. ¿Qué decisión tomas?</p>
 
             <div class="space-y-3">
                 <label class="block bg-slate-700/60 p-4 rounded-lg border border-slate-600 cursor-pointer hover:border-teal-400">
                     <input type="radio" name="crisis" value="audit" class="mr-2" checked>
-                    <strong>Opción A: Auditar formulario y optimizar checkout móvil ($300.000 COP extra)</strong> — Soluciona la fricción y mejora drásticamente la conversión.
+                    <strong>Opción A: Auditar formulario y optimizar checkout móvil ($300.000 COP extra)</strong> — Soluciona el problema técnico de pago y dispara la conversión.
                 </label>
                 <label class="block bg-slate-700/60 p-4 rounded-lg border border-slate-600 cursor-pointer hover:border-teal-400">
                     <input type="radio" name="crisis" value="pauta" class="mr-2">
-                    <strong>Opción B: Subir 50% las pujas de pauta a la fuerza ($0 extra)</strong> — Intenta traer más tráfico sin corregir el problema de pago.
+                    <strong>Opción B: Subir 50% las pujas de pauta a la fuerza ($0 extra)</strong> — Intenta compensar el abandono trayendo más tráfico sin arreglar la pasarela.
                 </label>
                 <label class="block bg-slate-700/60 p-4 rounded-lg border border-slate-600 cursor-pointer hover:border-teal-400">
                     <input type="radio" name="crisis" value="panico" class="mr-2">
-                    <strong>Opción C: Bajar un 30% el precio del producto ($0 extra)</strong> — Reduce márgenes de utilidad para intentar vender por precio.
+                    <strong>Opción C: Rebajar un 30% el precio del producto ($0 extra)</strong> — Reduce márgenes de utilidad para intentar vender por precio bajo.
                 </label>
             </div>
 
@@ -123,7 +156,7 @@
         </div>
 
         <!-- RESULTADOS Y REPORTE -->
-        <div id="step-4" class="hidden space-y-6">
+        <div id="step-5" class="hidden space-y-6">
             <h2 class="text-2xl font-bold text-teal-400 text-center">¡Reporte de Desempeño Gerencial!</h2>
             
             <div id="banner-meta" class="p-4 rounded-lg text-center font-bold"></div>
@@ -150,12 +183,12 @@
             <div class="bg-slate-700/40 p-4 rounded-lg border border-slate-600 text-sm space-y-2">
                 <p><strong>Equipo:</strong> <span id="rep-eq"></span></p>
                 <p><strong>Integrantes:</strong> <span id="rep-integ"></span></p>
-                <p><strong>Inversión Total Real:</strong> <span id="rep-inv"></span></p>
+                <p><strong>Inversión Total Ejecutada:</strong> <span id="rep-inv"></span></p>
                 <p><strong>Ingresos Totales Brutos:</strong> <span id="rep-ing"></span></p>
+                <p id="rep-penalizacion" class="text-yellow-400 font-semibold"></p>
             </div>
 
-            <button onclick="enviarDatosSheet()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-lg transition">Registrar Entrega en Google Sheets</button>
-            <p id="msg-envio" class="text-center text-sm font-semibold text-teal-400 mt-2"></p>
+            <button onclick="location.reload()" class="w-full bg-slate-600 hover:bg-slate-500 text-white font-bold py-3 rounded-lg transition">Reiniciar Simulador</button>
         </div>
     </div>
 
@@ -172,11 +205,6 @@
                 return;
             }
 
-            if (localStorage.getItem("enviado_" + eq)) {
-                alert("Este equipo ya registró su entrega previamente.");
-                return;
-            }
-
             datosPartida.equipo = eq;
             datosPartida.estudiante1 = est1;
             datosPartida.estudiante2 = est2;
@@ -185,46 +213,66 @@
             document.getElementById("step-1").classList.remove("hidden");
         }
 
-        function actualizarPresupuesto() {
-            let search = parseInt(document.getElementById("range-search").value);
-            let meta = parseInt(document.getElementById("range-meta").value);
-            let seo = parseInt(document.getElementById("range-seo").value);
-            let total = search + meta + seo;
-
-            document.getElementById("val-search").innerText = "$" + search.toLocaleString();
-            document.getElementById("val-meta").innerText = "$" + meta.toLocaleString();
-            document.getElementById("val-seo").innerText = "$" + seo.toLocaleString();
-
-            let msg = document.getElementById("msg-presupuesto");
-            if(total !== 5000000) {
-                msg.innerText = "⚠️ La suma total debe ser exactamente $5.000.000 COP (Actual: $" + total.toLocaleString() + ")";
-            } else {
-                msg.innerText = "✅ Presupuesto distribuido correctamente.";
-            }
-        }
-
-        function irFase2() {
+        function irFaseInfra() {
+            datosPartida.diagnostico = document.getElementById("select-diagnostico").value;
             document.getElementById("step-1").classList.add("hidden");
             document.getElementById("step-2").classList.remove("hidden");
+        }
+
+        function irFasePresupuesto() {
+            document.getElementById("step-2").classList.add("hidden");
+            document.getElementById("step-3").classList.remove("hidden");
             actualizarPresupuesto();
         }
 
-        function irFase3() {
+        function actualizarPresupuesto() {
             let search = parseInt(document.getElementById("range-search").value);
             let meta = parseInt(document.getElementById("range-meta").value);
+            let tiktok = parseInt(document.getElementById("range-tiktok").value);
             let seo = parseInt(document.getElementById("range-seo").value);
+            let total = search + meta + tiktok + seo;
 
-            if(search + meta + seo !== 5000000) {
-                alert("Debes distribuir exactamente $5.000.000 COP entre los canales.");
+            document.getElementById("val-search").innerText = "$" + search.toLocaleString();
+            document.getElementById("val-meta").innerText = "$" + meta.toLocaleString();
+            document.getElementById("val-tiktok").innerText = "$" + tiktok.toLocaleString();
+            document.getElementById("val-seo").innerText = "$" + seo.toLocaleString();
+            document.getElementById("lbl-total-asignado").innerText = "$" + total.toLocaleString();
+
+            let msg = document.getElementById("msg-presupuesto");
+            if(total < 5000000) {
+                let diff = 5000000 - total;
+                msg.className = "text-sm font-bold text-yellow-400";
+                msg.innerText = `⚠️ Subinversión: Dejas sin usar $${diff.toLocaleString()} (Esto penalizará tus ventas).`;
+            } else if(total > 5000000) {
+                let exceso = total - 5000000;
+                msg.className = "text-sm font-bold text-rose-400";
+                msg.innerText = `❌ Excedes el presupuesto en $${exceso.toLocaleString()}. Máximo $5.000.000.`;
+            } else {
+                msg.className = "text-sm font-bold text-emerald-400";
+                msg.innerText = "✅ Presupuesto ejecutado al 100%.";
+            }
+        }
+
+        function irFaseCrisis() {
+            let search = parseInt(document.getElementById("range-search").value);
+            let meta = parseInt(document.getElementById("range-meta").value);
+            let tiktok = parseInt(document.getElementById("range-tiktok").value);
+            let seo = parseInt(document.getElementById("range-seo").value);
+            let total = search + meta + tiktok + seo;
+
+            if(total > 5000000) {
+                alert("Has superado el límite de los $5.000.000 COP. Ajusta los cursores.");
                 return;
             }
 
             datosPartida.search = search;
             datosPartida.meta = meta;
+            datosPartida.tiktok = tiktok;
             datosPartida.seo = seo;
+            datosPartida.totalPauta = total; // Guarda el valor real gastado (incluso si hubo subinversión)
 
-            document.getElementById("step-2").classList.add("hidden");
-            document.getElementById("step-3").classList.remove("hidden");
+            document.getElementById("step-3").classList.add("hidden");
+            document.getElementById("step-4").classList.remove("hidden");
         }
 
         function calcularResultados() {
@@ -232,33 +280,40 @@
             const crisisChoice = document.querySelector('input[name="crisis"]:checked').value;
 
             let crisisCost = crisisChoice === 'audit' ? 300000 : 0;
-            let inversionTotal = 5000000 + infraCost + crisisCost;
+            let inversionTotalPauta = datosPartida.totalPauta; // Presupuesto de pauta real gastado
+            let inversionTotalReal = inversionTotalPauta + infraCost + crisisCost;
 
-            let baseVentas = (datosPartida.search * 0.000005) + (datosPartida.meta * 0.000003) + (datosPartida.seo * 0.000004);
-            
+            // Cálculo base de ventas según la pauta ejecutada
+            let baseVentas = (datosPartida.search * 0.0000045) + 
+                             (datosPartida.meta * 0.000003) + 
+                             (datosPartida.tiktok * 0.0000025) + 
+                             (datosPartida.seo * 0.0000035);
+
+            // Penalización estricta por subinversión: Si gastaron menos de 5M, se reduce proporcionalmente el impacto
+            let factorEjecucion = inversionTotalPauta / 5000000; 
+            baseVentas *= factorEjecucion;
+
+            // Multiplicadores por infraestructura
             if(infraCost === 400000) baseVentas *= 1.15;
             if(infraCost === 700000) baseVentas *= 1.25;
 
+            // Multiplicadores por resolución de crisis
             if(crisisChoice === 'audit') baseVentas *= 1.30;
-            if(crisisChoice === 'panico') baseVentas *= 0.90;
+            if(crisisChoice === 'panico') baseVentas *= 0.85;
+
+            // Sintonía con el diagnóstico inicial de la Fase 1
+            if(datosPartida.diagnostico === 'search' && datosPartida.search >= 2500000) baseVentas *= 1.10;
+            if(datosPartida.diagnostico === 'social' && datosPartida.meta >= 2000000) baseVentas *= 1.10;
 
             let ventasFinales = Math.round(baseVentas);
             let ingresosTotales = ventasFinales * 250000;
-            let cpa = ventasFinales > 0 ? Math.round(inversionTotal / ventasFinales) : 0;
-            let roas = datosPartida.search > 0 ? (ingresosTotales / (datosPartida.search + datosPartida.meta)).toFixed(2) : "0.0";
-            let roi = inversionTotal > 0 ? (((ingresosTotales - inversionTotal) / inversionTotal) * 100).toFixed(1) : "0";
+            let cpa = ventasFinales > 0 ? Math.round(inversionTotalReal / ventasFinales) : 0;
+            let roas = (datosPartida.search + datosPartida.meta + datosPartida.tiktok) > 0 ? (ingresosTotales / (datosPartida.search + datosPartida.meta + datosPartida.tiktok)).toFixed(2) : "0.0";
+            let roi = inversionTotalReal > 0 ? (((ingresosTotales - inversionTotalReal) / inversionTotalReal) * 100).toFixed(1) : "0";
             let puntaje = (ventasFinales * 10) + parseFloat(roi);
 
-            datosPartida.inversion = inversionTotal;
-            datosPartida.ventas = ventasFinales;
-            datosPartida.meta = 30;
-            datosPartida.cpa = cpa;
-            datosPartida.roas = roas + "x";
-            datosPartida.roi = roi + "%";
-            datosPartida.puntaje = puntaje;
-
-            document.getElementById("step-3").classList.add("hidden");
-            document.getElementById("step-4").classList.remove("hidden");
+            document.getElementById("step-4").classList.add("hidden");
+            document.getElementById("step-5").classList.remove("hidden");
 
             const banner = document.getElementById("banner-meta");
             if(ventasFinales >= 30) {
@@ -277,50 +332,15 @@
 
             document.getElementById("rep-eq").innerText = datosPartida.equipo;
             document.getElementById("rep-integ").innerText = datosPartida.estudiante1 + " y " + datosPartida.estudiante2;
-            document.getElementById("rep-inv").innerText = "$" + inversionTotal.toLocaleString() + " COP";
+            document.getElementById("rep-inv").innerText = "$" + inversionTotalReal.toLocaleString() + " COP";
             document.getElementById("rep-ing").innerText = "$" + ingresosTotales.toLocaleString() + " COP";
-        }
 
-        function enviarDatosSheet() {
-            if(!GOOGLE_SHEET_URL) {
-                alert("Falta configurar la URL de Google Sheets en el código.");
-                return;
+            let txtPenalizacion = "";
+            if (inversionTotalPauta < 5000000) {
+                let ahorrado = 5000000 - inversionTotalPauta;
+                txtPenalizacion = `⚠️ Nota del Auditor: Dejaste de invertir $${ahorrado.toLocaleString()} COP en pauta. Al no ejecutar el presupuesto completo, perdiste exposición de mercado y se redujeron tus ventas potenciales.`;
             }
-
-            const btn = event.target;
-            btn.disabled = true;
-            btn.innerText = "Registrando...";
-
-            const form = document.createElement('form');
-            form.method = 'POST';
-            form.action = GOOGLE_SHEET_URL;
-            form.target = 'hidden_iframe';
-
-            for (const key in datosPartida) {
-                const input = document.createElement('input');
-                input.type = 'hidden';
-                input.name = key;
-                input.value = datosPartida[key];
-                form.appendChild(input);
-            }
-
-            if (!document.getElementById('hidden_iframe')) {
-                const iframe = document.createElement('iframe');
-                iframe.name = 'hidden_iframe';
-                iframe.id = 'hidden_iframe';
-                iframe.style.display = 'none';
-                document.body.appendChild(iframe);
-            }
-
-            document.body.appendChild(form);
-            form.submit();
-            document.body.removeChild(form);
-
-            setTimeout(() => {
-                localStorage.setItem("enviado_" + datosPartida.equipo, "true");
-                document.getElementById("msg-envio").innerText = "✅ ¡Registro enviado con éxito a la hoja del docente!";
-                btn.innerText = "Entrega Registrada";
-            }, 1000);
+            document.getElementById("rep-penalizacion").innerText = txtPenalizacion;
         }
     </script>
 </body>
