@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reto Estrategia Digital: StepPro Running</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen p-4 md:p-8">
+
+    <!-- URL DE GOOGLE APPS SCRIPT CONFIGURADA -->
+    <script>
+        const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxauzFPDVJlgun_W3mgTylkcthWwV42lNdOXUgvh0KHSUt5P1HZOpawd-S1K3xp_CQ8jA/exec"; 
+    </script>
+
+    <div class="max-w-4xl mx-auto bg-slate-800 rounded-xl shadow-2xl p-6 md:p-8 border border-slate-700">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-black text-teal-400">StepPro Running — Simulador Estratégico</h1>
+            <p class="text-slate-400 mt-2">Toma de decisiones de pauta, SEO, analítica y gestión forense para e-commerce.</p>
+        </header>
+
+        <!-- PASO 0: REGISTRO DE INTEGRANTES -->
+        <div id="step-0" class="space-y-6">
+            <div class="bg-slate-700/50 p-6 rounded-lg border border-slate-600">
+                <h2 class="text-xl font-bold text-teal-300 mb-4">Registro de Equipo de Trabajo</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm text-slate-300 mb-1">Nombre del Equipo / Agencia</label>
+                        <input type="text" id="input-equipo" class="w-full bg-slate-900 border border-slate-600 rounded px-3 py-2 text-white" placeholder="Ej. Alpha Marketing">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-slate-300 mb-1">Nombre Estudiante 1</label>
+                        <input type="text" id="input-est1" class="w-full bg-slate-900 border border-slate-600 rounded px-3 py-2 text-white" placeholder="Nombre completo">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-slate-300 mb-1">Nombre Estudiante 2</label>
+                        <input type="text" id="input-est2" class="w-full bg-slate-900 border border-slate-600 rounded px-3 py-2 text-white" placeholder="Nombre completo">
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-teal-950/40 p-5 rounded-lg border border-teal-800/50">
+                <h3 class="font-bold text-teal-300 mb-2">Condiciones del Negocio:</h3>
+                <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+                    <li>Presupuesto inicial fijo: <strong>$5.000.000 COP</strong></li>
+                    <li>Precio de venta por par de tenis: <strong>$250.000 COP</strong></li>
+                    <li>Meta comercial exigida: <strong>30 pares vendidos</strong></li>
+                </ul>
+            </div>
+
+            <button onclick="iniciarSimulador()" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-bold py-3 rounded-lg transition">Comenzar Reto</button>
+        </div>
+
+        <!-- PASO 1: INFRAESTRUCTURA Y TRAZABILIDAD -->
+        <div id="step-1" class="hidden space-y-6">
+            <h2 class="text-xl font-bold text-teal-300">Fase 1: Infraestructura y Trazabilidad de Datos</h2>
+            <p class="text-sm text-slate-300">¿Cómo deseas configurar el sitio antes de activar la pauta?</p>
+            
+            <div class="space-y-3">
+                <label class="block bg-slate-700/60 p-4 rounded-lg border border-slate-600 cursor-pointer hover:border-teal-400">
+                    <input type="radio" name="infra" value="0" class="mr-2" checked>
+                    <strong>Opción A: Lanzar sin configuración técnica ($0)</strong> — Todo el tráfico caerá como "Directo" y no mediremos conversiones con exactitud.
+                </label>
+                <label class="block bg-slate-700/60 p-4 rounded-lg border border-slate-600 cursor-pointer hover:border-teal-400">
+                    <input type="radio" name="infra" value="400000" class="mr-2">
+                    <strong>Opción B: Instalar GTM + GA4 + Píxeles + UTMs ($400.000 COP)</strong> — Trazabilidad limpia y eventos clave configurados.
+                </label>
+                <label class="block bg-slate-700/60 p-4 rounded-lg border border-slate-600 cursor-pointer hover:border-teal-400">
+                    <input type="radio" name="infra" value="700000" class="mr-2">
+                    <strong>Opción C: Kit Completo con Mapas de Calor Clarity ($700.000 COP)</strong> — Máxima visibilidad, eventos y análisis de fricción UX.
+                </label>
+            </div>
+
+            <button onclick="irFase2()" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-bold py-3 rounded-lg transition">Siguiente: Asignar Presupuesto</button>
+        </div>
+
+        <!-- PASO 2: REPARTO DE PRESUPUESTO -->
+        <div id="step-2" class="hidden space-y-6">
+            <h2 class="text-xl font-bold text-teal-300">Fase 2: Distribución de Presupuesto Publicitario</h2>
+            <p class="text-sm text-slate-300">Presupuesto disponible para pauta: <strong id="lbl-presupuesto" class="text-teal-400">$5.000.000</strong></p>
+
+            <div class="space-y-4 bg-slate-700/40 p-6 rounded-lg border border-slate-600">
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Google Search Ads (Intención de Compra Alta): <span id="val-search" class="text-teal-400">$2.500.000</span></label>
+                    <input type="range" id="range-search" min="0" max="5000000" step="100000" value="2500000" oninput="actualizarPresupuesto()" class="w-full accent-teal-400">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Meta Ads / Social (Demanda Latente): <span id="val-meta" class="text-teal-400">$1.500.000</span></label>
+                    <input type="range" id="range-meta" min="0" max="5000000" step="100000" value="1500000" oninput="actualizarPresupuesto()" class="w-full accent-teal-400">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">SEO Táctico & Contenidos GEO (Tráfico Orgánico): <span id="val-seo" class="text-teal-400">$1.000.000</span></label>
+                    <input type="range" id="range-seo" min="0" max="5000000" step="100000" value="1000000" oninput="actualizarPresupuesto()" class="w-full accent-teal-400">
+                </div>
+                <p id="msg-presupuesto" class="text-sm font-bold text-yellow-400"></p>
+            </div>
+
+            <button onclick="irFase3()" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-bold py-3 rounded-lg transition">Siguiente: Resolución de Crisis</button>
+        </div>
+
+        <!-- PASO 3: CRISIS DEL DÍA 15 -->
+        <div id="step-3" class="hidden space-y-6">
+            <h2 class="text-xl font-bold text-teal-300">Fase 3: Auditoría Forense y Crisis (Día 15)</h2>
+            <p class="text-sm text-slate-300">A mitad de mes notas que los usuarios añaden tenis al carrito pero abandonan antes de pagar. ¿Qué decisión tomas?</p>
+
+            <div class="space-y-3">
+                <label class="block bg-slate-700/60 p-4 rounded-lg border border-slate-600 cursor-pointer hover:border-teal-400">
+                    <input type="radio" name="crisis" value="audit" class="mr-2" checked>
+                    <strong>Opción A: Auditar formulario y optimizar checkout móvil ($300.000 COP extra)</strong> — Soluciona la fricción y mejora drásticamente la conversión.
+                </label>
+                <label class="block bg-slate-700/60 p-4 rounded-lg border border-slate-600 cursor-pointer hover:border-teal-400">
+                    <input type="radio" name="crisis" value="pauta" class="mr-2">
+                    <strong>Opción B: Subir 50% las pujas de pauta a la fuerza ($0 extra)</strong> — Intenta traer más tráfico sin corregir el problema de pago.
+                </label>
+                <label class="block bg-slate-700/60 p-4 rounded-lg border border-slate-600 cursor-pointer hover:border-teal-400">
+                    <input type="radio" name="crisis" value="panico" class="mr-2">
+                    <strong>Opción C: Bajar un 30% el precio del producto ($0 extra)</strong> — Reduce márgenes de utilidad para intentar vender por precio.
+                </label>
+            </div>
+
+            <button onclick="calcularResultados()" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-bold py-3 rounded-lg transition">Calcular Resultados Finales</button>
+        </div>
+
+        <!-- RESULTADOS Y REPORTE -->
+        <div id="step-4" class="hidden space-y-6">
+            <h2 class="text-2xl font-bold text-teal-400 text-center">¡Reporte de Desempeño Gerencial!</h2>
+            
+            <div id="banner-meta" class="p-4 rounded-lg text-center font-bold"></div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="bg-slate-700/50 p-4 rounded-lg border border-slate-600">
+                    <p class="text-xs text-slate-400">Ventas Logradas</p>
+                    <p id="res-ventas" class="text-2xl font-black text-teal-300">0</p>
+                </div>
+                <div class="bg-slate-700/50 p-4 rounded-lg border border-slate-600">
+                    <p class="text-xs text-slate-400">CPA (Costo Adquisición)</p>
+                    <p id="res-cpa" class="text-2xl font-black text-teal-300">$0</p>
+                </div>
+                <div class="bg-slate-700/50 p-4 rounded-lg border border-slate-600">
+                    <p class="text-xs text-slate-400">ROAS (Retorno Pauta)</p>
+                    <p id="res-roas" class="text-2xl font-black text-teal-300">0.0x</p>
+                </div>
+                <div class="bg-slate-700/50 p-4 rounded-lg border border-slate-600">
+                    <p class="text-xs text-slate-400">ROI Neto (%)</p>
+                    <p id="res-roi" class="text-2xl font-black text-teal-300">0%</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-700/40 p-4 rounded-lg border border-slate-600 text-sm space-y-2">
+                <p><strong>Equipo:</strong> <span id="rep-eq"></span></p>
+                <p><strong>Integrantes:</strong> <span id="rep-integ"></span></p>
+                <p><strong>Inversión Total Real:</strong> <span id="rep-inv"></span></p>
+                <p><strong>Ingresos Totales Brutos:</strong> <span id="rep-ing"></span></p>
+            </div>
+
+            <button onclick="enviarDatosSheet()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-lg transition">Registrar Entrega en Google Sheets</button>
+            <p id="msg-envio" class="text-center text-sm font-semibold text-teal-400 mt-2"></p>
+        </div>
+    </div>
+
+    <script>
+        let datosPartida = {};
+
+        function iniciarSimulador() {
+            const eq = document.getElementById("input-equipo").value.trim();
+            const est1 = document.getElementById("input-est1").value.trim();
+            const est2 = document.getElementById("input-est2").value.trim();
+
+            if(!eq || !est1 || !est2) {
+                alert("Por favor completa el nombre del equipo y de los dos estudiantes.");
+                return;
+            }
+
+            if (localStorage.getItem("enviado_" + eq)) {
+                alert("Este equipo ya registró su entrega previamente.");
+                return;
+            }
+
+            datosPartida.equipo = eq;
+            datosPartida.estudiante1 = est1;
+            datosPartida.estudiante2 = est2;
+
+            document.getElementById("step-0").classList.add("hidden");
+            document.getElementById("step-1").classList.remove("hidden");
+        }
+
+        function actualizarPresupuesto() {
+            let search = parseInt(document.getElementById("range-search").value);
+            let meta = parseInt(document.getElementById("range-meta").value);
+            let seo = parseInt(document.getElementById("range-seo").value);
+            let total = search + meta + seo;
+
+            document.getElementById("val-search").innerText = "$" + search.toLocaleString();
+            document.getElementById("val-meta").innerText = "$" + meta.toLocaleString();
+            document.getElementById("val-seo").innerText = "$" + seo.toLocaleString();
+
+            let msg = document.getElementById("msg-presupuesto");
+            if(total !== 5000000) {
+                msg.innerText = "⚠️ La suma total debe ser exactamente $5.000.000 COP (Actual: $" + total.toLocaleString() + ")";
+            } else {
+                msg.innerText = "✅ Presupuesto distribuido correctamente.";
+            }
+        }
+
+        function irFase2() {
+            document.getElementById("step-1").classList.add("hidden");
+            document.getElementById("step-2").classList.remove("hidden");
+            actualizarPresupuesto();
+        }
+
+        function irFase3() {
+            let search = parseInt(document.getElementById("range-search").value);
+            let meta = parseInt(document.getElementById("range-meta").value);
+            let seo = parseInt(document.getElementById("range-seo").value);
+
+            if(search + meta + seo !== 5000000) {
+                alert("Debes distribuir exactamente $5.000.000 COP entre los canales.");
+                return;
+            }
+
+            datosPartida.search = search;
+            datosPartida.meta = meta;
+            datosPartida.seo = seo;
+
+            document.getElementById("step-2").classList.add("hidden");
+            document.getElementById("step-3").classList.remove("hidden");
+        }
+
+        function calcularResultados() {
+            const infraCost = parseInt(document.querySelector('input[name="infra"]:checked').value);
+            const crisisChoice = document.querySelector('input[name="crisis"]:checked').value;
+
+            let crisisCost = crisisChoice === 'audit' ? 300000 : 0;
+            let inversionTotal = 5000000 + infraCost + crisisCost;
+
+            let baseVentas = (datosPartida.search * 0.000005) + (datosPartida.meta * 0.000003) + (datosPartida.seo * 0.000004);
+            
+            if(infraCost === 400000) baseVentas *= 1.15;
+            if(infraCost === 700000) baseVentas *= 1.25;
+
+            if(crisisChoice === 'audit') baseVentas *= 1.30;
+            if(crisisChoice === 'panico') baseVentas *= 0.90;
+
+            let ventasFinales = Math.round(baseVentas);
+            let ingresosTotales = ventasFinales * 250000;
+            let cpa = ventasFinales > 0 ? Math.round(inversionTotal / ventasFinales) : 0;
+            let roas = datosPartida.search > 0 ? (ingresosTotales / (datosPartida.search + datosPartida.meta)).toFixed(2) : "0.0";
+            let roi = inversionTotal > 0 ? (((ingresosTotales - inversionTotal) / inversionTotal) * 100).toFixed(1) : "0";
+            let puntaje = (ventasFinales * 10) + parseFloat(roi);
+
+            datosPartida.inversion = inversionTotal;
+            datosPartida.ventas = ventasFinales;
+            datosPartida.meta = 30;
+            datosPartida.cpa = cpa;
+            datosPartida.roas = roas + "x";
+            datosPartida.roi = roi + "%";
+            datosPartida.puntaje = puntaje;
+
+            document.getElementById("step-3").classList.add("hidden");
+            document.getElementById("step-4").classList.remove("hidden");
+
+            const banner = document.getElementById("banner-meta");
+            if(ventasFinales >= 30) {
+                banner.className = "p-4 rounded-lg text-center font-bold bg-emerald-950/60 text-emerald-300 border border-emerald-700";
+                banner.innerText = `🎉 ¡META CUMPLIDA! Lograste ${ventasFinales} ventas (Meta: 30).`;
+                confetti();
+            } else {
+                banner.className = "p-4 rounded-lg text-center font-bold bg-rose-950/60 text-rose-300 border border-rose-700";
+                banner.innerText = `⚠️ No se alcanzó la meta. Lograste ${ventasFinales} ventas (Meta: 30).`;
+            }
+
+            document.getElementById("res-ventas").innerText = ventasFinales;
+            document.getElementById("res-cpa").innerText = "$" + cpa.toLocaleString();
+            document.getElementById("res-roas").innerText = roas + "x";
+            document.getElementById("res-roi").innerText = roi + "%";
+
+            document.getElementById("rep-eq").innerText = datosPartida.equipo;
+            document.getElementById("rep-integ").innerText = datosPartida.estudiante1 + " y " + datosPartida.estudiante2;
+            document.getElementById("rep-inv").innerText = "$" + inversionTotal.toLocaleString() + " COP";
+            document.getElementById("rep-ing").innerText = "$" + ingresosTotales.toLocaleString() + " COP";
+        }
+
+        function enviarDatosSheet() {
+            if(!GOOGLE_SHEET_URL) {
+                alert("Falta configurar la URL de Google Sheets en el código.");
+                return;
+            }
+
+            const btn = event.target;
+            btn.disabled = true;
+            btn.innerText = "Registrando...";
+
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = GOOGLE_SHEET_URL;
+            form.target = 'hidden_iframe';
+
+            for (const key in datosPartida) {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = key;
+                input.value = datosPartida[key];
+                form.appendChild(input);
+            }
+
+            if (!document.getElementById('hidden_iframe')) {
+                const iframe = document.createElement('iframe');
+                iframe.name = 'hidden_iframe';
+                iframe.id = 'hidden_iframe';
+                iframe.style.display = 'none';
+                document.body.appendChild(iframe);
+            }
+
+            document.body.appendChild(form);
+            form.submit();
+            document.body.removeChild(form);
+
+            setTimeout(() => {
+                localStorage.setItem("enviado_" + datosPartida.equipo, "true");
+                document.getElementById("msg-envio").innerText = "✅ ¡Registro enviado con éxito a la hoja del docente!";
+                btn.innerText = "Entrega Registrada";
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
